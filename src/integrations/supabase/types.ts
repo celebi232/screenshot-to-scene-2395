@@ -14,7 +14,298 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      care_tasks: {
+        Row: {
+          created_at: string
+          done: boolean
+          due_date: string
+          id: string
+          planting_id: string | null
+          task_type: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          done?: boolean
+          due_date?: string
+          id?: string
+          planting_id?: string | null
+          task_type?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          done?: boolean
+          due_date?: string
+          id?: string
+          planting_id?: string | null
+          task_type?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "care_tasks_planting_id_fkey"
+            columns: ["planting_id"]
+            isOneToOne: false
+            referencedRelation: "plantings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      comments: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crops: {
+        Row: {
+          area_per_plant_m2: number
+          care_notes: string
+          created_at: string
+          emoji: string
+          fertilizer: string
+          fertilizer_days_interval: number
+          growth_days: number
+          id: string
+          name: string
+          planting_months: number[]
+          seed_grams_per_m2: number
+          seed_savable: boolean
+          seed_saving: string
+          sun_need: string
+          temp_max: number
+          temp_min: number
+          water_days_interval: number
+          water_need: string
+        }
+        Insert: {
+          area_per_plant_m2: number
+          care_notes: string
+          created_at?: string
+          emoji?: string
+          fertilizer: string
+          fertilizer_days_interval?: number
+          growth_days: number
+          id: string
+          name: string
+          planting_months: number[]
+          seed_grams_per_m2: number
+          seed_savable?: boolean
+          seed_saving: string
+          sun_need: string
+          temp_max: number
+          temp_min: number
+          water_days_interval?: number
+          water_need: string
+        }
+        Update: {
+          area_per_plant_m2?: number
+          care_notes?: string
+          created_at?: string
+          emoji?: string
+          fertilizer?: string
+          fertilizer_days_interval?: number
+          growth_days?: number
+          id?: string
+          name?: string
+          planting_months?: number[]
+          seed_grams_per_m2?: number
+          seed_savable?: boolean
+          seed_saving?: string
+          sun_need?: string
+          temp_max?: number
+          temp_min?: number
+          water_days_interval?: number
+          water_need?: string
+        }
+        Relationships: []
+      }
+      follows: {
+        Row: {
+          created_at: string
+          follower_id: string
+          following_id: string
+        }
+        Insert: {
+          created_at?: string
+          follower_id: string
+          following_id: string
+        }
+        Update: {
+          created_at?: string
+          follower_id?: string
+          following_id?: string
+        }
+        Relationships: []
+      }
+      likes: {
+        Row: {
+          created_at: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "likes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      plantings: {
+        Row: {
+          area_m2: number
+          created_at: string
+          crop_id: string
+          harvested: boolean
+          id: string
+          last_watered_at: string | null
+          notes: string | null
+          planted_on: string
+          user_id: string
+        }
+        Insert: {
+          area_m2?: number
+          created_at?: string
+          crop_id: string
+          harvested?: boolean
+          id?: string
+          last_watered_at?: string | null
+          notes?: string | null
+          planted_on?: string
+          user_id: string
+        }
+        Update: {
+          area_m2?: number
+          created_at?: string
+          crop_id?: string
+          harvested?: boolean
+          id?: string
+          last_watered_at?: string | null
+          notes?: string | null
+          planted_on?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plantings_crop_id_fkey"
+            columns: ["crop_id"]
+            isOneToOne: false
+            referencedRelation: "crops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      posts: {
+        Row: {
+          caption: string | null
+          created_at: string
+          crop_id: string | null
+          id: string
+          image_path: string
+          user_id: string
+        }
+        Insert: {
+          caption?: string | null
+          created_at?: string
+          crop_id?: string | null
+          id?: string
+          image_path: string
+          user_id: string
+        }
+        Update: {
+          caption?: string | null
+          created_at?: string
+          crop_id?: string | null
+          id?: string
+          image_path?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "posts_crop_id_fkey"
+            columns: ["crop_id"]
+            isOneToOne: false
+            referencedRelation: "crops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          city: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+          username: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          city?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          updated_at?: string
+          username?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          city?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
