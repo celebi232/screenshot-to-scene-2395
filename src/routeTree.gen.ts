@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AkisRouteImport } from './routes/akis'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as EkimlerimRouteImport } from './routes/ekimlerim'
+import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as TohumlarRouteImport } from './routes/tohumlar'
+import { Route as KullaniciUserIdRouteImport } from './routes/kullanici.$userId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AkisRoute = AkisRouteImport.update({
+  id: '/akis',
+  path: '/akis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EkimlerimRoute = EkimlerimRouteImport.update({
+  id: '/ekimlerim',
+  path: '/ekimlerim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfilRoute = ProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TohumlarRoute = TohumlarRouteImport.update({
+  id: '/tohumlar',
+  path: '/tohumlar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KullaniciUserIdRoute = KullaniciUserIdRouteImport.update({
+  id: '/kullanici/$userId',
+  path: '/kullanici/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/akis': typeof AkisRoute
+  '/auth': typeof AuthRoute
+  '/ekimlerim': typeof EkimlerimRoute
+  '/profil': typeof ProfilRoute
+  '/tohumlar': typeof TohumlarRoute
+  '/kullanici/$userId': typeof KullaniciUserIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/akis': typeof AkisRoute
+  '/auth': typeof AuthRoute
+  '/ekimlerim': typeof EkimlerimRoute
+  '/profil': typeof ProfilRoute
+  '/tohumlar': typeof TohumlarRoute
+  '/kullanici/$userId': typeof KullaniciUserIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/akis': typeof AkisRoute
+  '/auth': typeof AuthRoute
+  '/ekimlerim': typeof EkimlerimRoute
+  '/profil': typeof ProfilRoute
+  '/tohumlar': typeof TohumlarRoute
+  '/kullanici/$userId': typeof KullaniciUserIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/akis'
+    | '/auth'
+    | '/ekimlerim'
+    | '/profil'
+    | '/tohumlar'
+    | '/kullanici/$userId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/akis'
+    | '/auth'
+    | '/ekimlerim'
+    | '/profil'
+    | '/tohumlar'
+    | '/kullanici/$userId'
+  id:
+    | '__root__'
+    | '/'
+    | '/akis'
+    | '/auth'
+    | '/ekimlerim'
+    | '/profil'
+    | '/tohumlar'
+    | '/kullanici/$userId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AkisRoute: typeof AkisRoute
+  AuthRoute: typeof AuthRoute
+  EkimlerimRoute: typeof EkimlerimRoute
+  ProfilRoute: typeof ProfilRoute
+  TohumlarRoute: typeof TohumlarRoute
+  KullaniciUserIdRoute: typeof KullaniciUserIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/akis': {
+      id: '/akis'
+      path: '/akis'
+      fullPath: '/akis'
+      preLoaderRoute: typeof AkisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ekimlerim': {
+      id: '/ekimlerim'
+      path: '/ekimlerim'
+      fullPath: '/ekimlerim'
+      preLoaderRoute: typeof EkimlerimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profil': {
+      id: '/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof ProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tohumlar': {
+      id: '/tohumlar'
+      path: '/tohumlar'
+      fullPath: '/tohumlar'
+      preLoaderRoute: typeof TohumlarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kullanici/$userId': {
+      id: '/kullanici/$userId'
+      path: '/kullanici/$userId'
+      fullPath: '/kullanici/$userId'
+      preLoaderRoute: typeof KullaniciUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AkisRoute: AkisRoute,
+  AuthRoute: AuthRoute,
+  EkimlerimRoute: EkimlerimRoute,
+  ProfilRoute: ProfilRoute,
+  TohumlarRoute: TohumlarRoute,
+  KullaniciUserIdRoute: KullaniciUserIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
