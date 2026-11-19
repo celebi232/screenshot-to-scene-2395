@@ -69,7 +69,8 @@ export type Verdict = { needed: boolean; title: string; reason: string };
 
 export function irrigationVerdict(w: Weather | undefined, plantings: Planting[]): Verdict {
   if (!w) return { needed: false, title: "Hava durumu bekleniyor", reason: "Şehir verisi yükleniyor." };
-  const [t, tm] = w.days;
+  const t = w.days[0]!;
+  const tm = w.days[1];
   if (plantings.length === 0)
     return { needed: false, title: "Henüz ekim yok", reason: "Ekimlerim sekmesinden ilk ürününüzü ekleyin." };
   if (t.rainMm >= 3 || t.rainProb >= 60)

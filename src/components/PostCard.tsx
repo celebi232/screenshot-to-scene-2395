@@ -22,7 +22,7 @@ function ago(iso: string) {
   return `${Math.floor(m / 1440)} gün önce`;
 }
 
-export function PostCard({ post, me, crop }: { post: Post; me: string; crop?: Crop }) {
+export function PostCard({ post, me, crop }: { post: Post; me: string; crop?: Crop | undefined }) {
   const qc = useQueryClient();
   const [url, setUrl] = useState("");
   const [showC, setShowC] = useState(false);
